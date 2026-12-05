@@ -46,6 +46,17 @@
                         <label class="form-label" for="defaultEmail">Product Name</label>
                         <input type="text" name="name" class="form-control" id="defaultEmail" required />
                       </div>
+                       <div class="mb-3">
+                      
+                        <label class="form-label" for="defaultEmail">Cateegroy Name</label>
+                        <select name="category" id="" class="form-control">
+                          
+                          <option value="" selected disabled> Select category</option>
+                          @foreach($cats as $cat)
+                          <option value="{{$cat['id']}}" > {{$cat['cat_name']}} </option>
+                          @endforeach
+                        </select>
+                      </div>
                       <div class="mb-3">
                         <label class="form-label" for="defaultEmail">Product Details</label>
                         <textarea rows="6" type="text" name="details" class="form-control" id="defaultEmail" required> </textarea>

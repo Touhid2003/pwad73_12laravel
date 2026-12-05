@@ -17,6 +17,7 @@ return new class extends Migration
             $table->string('description', 300);
             $table->decimal('price',5,2);
             $table->integer('quantity');
+            $table->integer('category_id');
             $table->timestamps();
         });
     }

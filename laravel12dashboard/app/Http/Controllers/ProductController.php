@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\category;
 use App\Models\Product;
 use Illuminate\Http\Request;
 
@@ -21,7 +22,8 @@ class ProductController extends Controller
      */
     public function create()
     {
-        return view('backend.products.create');
+        $cats = category::all();
+        return view('backend.products.create', compact('cats'));
     }
 
     /**
@@ -29,23 +31,26 @@ class ProductController extends Controller
      */
     public function store(Request $request)
     {
-           $request->validate([
+        $request->validate([
             'name' => 'required|min:3|max:50',
             'details' => 'required',
             'quantity' => 'required',
             'price' => 'required',
-            
+            'category' => 'required',
+
         ]);
-        $data= [
+        $data = [
             'name' => $request->name,
             'description' => $request->details,
             'quantity' => $request->quantity,
             'price' => $request->price,
-            
+            'category_id' => $request->category,
+
 
 
         ];
         Product::create($data);
+        return redirect("/products")->with('success', 'New Product Added Successfull');
     }
 
     /**
@@ -53,7 +58,8 @@ class ProductController extends Controller
      */
     public function show(Product $product)
     {
-        //
+        //dd($product);
+        return view('backend.products.show', compact('product'));
     }
 
     /**

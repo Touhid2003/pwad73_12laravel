@@ -1,13 +1,49 @@
 import Navbar from "@/Components/Navbar";
 import React from "react";
 
-function Home() {
+function Home(props) {
+    const {title, mass,pithas, student} = props ;
     return (
         <>
             <Navbar />
             <hr />
             <br />
-            <h1>This is Home</h1> <br />
+            <h1> Home</h1> <br />
+
+            {props.title} <br /> <br />
+            {props.mass} <br /> <br />
+
+            {props.pithas.map((x)=> {
+                return (
+                        <ul>
+                            <li>{x}</li>
+                        </ul>
+                )
+            })}
+
+        
+            <table border="1">
+                 <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Address</th>
+                </tr>
+
+            {props.student.map((x) => {
+                return (
+            <tr>
+                <td>{x.id}</td>
+                <td>{x.name}</td>
+                <td>{x.email}</td>
+                <td>{x.address}</td>
+                </tr>
+                );
+                 })}
+            </table>
+            <br />
+            
+            <br />
             <p>
                 Lorem ipsum dolor sit amet consectetur adipisicing elit.
                 Mollitia iure repellat dolor tempore aliquam nulla impedit

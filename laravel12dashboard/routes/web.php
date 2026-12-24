@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -19,6 +20,7 @@ Route::get('/sample', function () {
 })->middleware(['auth', 'verified'])->name('sample');
 
 Route::resource('/products', ProductController::class)->middleware(['auth', 'verified']);
+Route::resource('/category', CategoryController::class)->middleware(['auth', 'verified']);
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
